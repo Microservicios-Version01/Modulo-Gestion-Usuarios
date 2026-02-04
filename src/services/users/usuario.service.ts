@@ -3,10 +3,8 @@ import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 
-import { Usuario } from './entities/usuario.entity';
-import { PerfilesService } from '../perfiles/perfiles.service';
+import { Usuario } from './entities/user.entity';
 import { PermisosService } from '../permisos/permisos.service';
-import { RolesService } from '../roles/roles.service';
 
 @Injectable()
 export class UsuarioService {
@@ -14,8 +12,6 @@ export class UsuarioService {
   constructor (
     @InjectRepository(Usuario)
     private readonly usuarioRepository: Repository<Usuario>,
-    private readonly perfilService: PerfilesService,
-    private readonly rolService: RolesService,
     private readonly permisoService: PermisosService
   ){}
 
@@ -71,7 +67,6 @@ export class UsuarioService {
       return await query.delete().execute;
 
     } catch (error){
-      
       //? Ingresar un logger?
       console.log(error);
     }

@@ -3,10 +3,8 @@ import { Module } from '@nestjs/common';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
 
-import { UsuarioModule } from './modules/usuario/usuario.module';
-import { RolesModule } from './modules/roles/roles.module';
-import { PermisosModule } from './modules/permisos/permisos.module';
-import { PerfilesModule } from './modules/perfiles/perfiles.module';
+import { UsuarioModule } from './services/users/usuario.module';
+import { PermisosModule } from './services/permisos/permisos.module';
 
 @Module({
   imports: [
@@ -22,9 +20,7 @@ import { PerfilesModule } from './modules/perfiles/perfiles.module';
       synchronize: true,
     }),
     UsuarioModule,
-    RolesModule,
     PermisosModule,
-    PerfilesModule,
   ],
   controllers: [],
   providers: [],

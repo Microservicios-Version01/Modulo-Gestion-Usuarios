@@ -1,7 +1,5 @@
 import { BeforeInsert, Column, CreateDateColumn, Entity, JoinColumn, OneToOne, PrimaryColumn, PrimaryGeneratedColumn, UpdateDateColumn, ManyToMany, JoinTable } from "typeorm";
-import { Rol } from '../../roles/entitties/roles.entity';
-import { Perfil } from "../../perfiles/entities/perfil.entity";
-import { Permiso } from '../../permisos/entities/permisos.entity';
+import { Permiso } from '../../../permisos/entities/permisos.entity';
 
 @Entity('usuario')
 export class Usuario {
@@ -26,20 +24,6 @@ export class Usuario {
     
     @UpdateDateColumn()
     updated_at: Date;
-
-    // Relaciones:
-    @OneToOne(
-        () => Perfil,
-        (Perfil) => Perfil.usuario,{ cascade: true }
-    )
-    @JoinColumn({ name: 'perfil_id' })
-    Perfil: Perfil; // 1 usuario, puede tener 1 perfil
-
-    @ManyToMany(
-        () => Rol, { cascade: true }
-    )
-    @JoinTable({ name: 'usuario_roles' })
-    roles: Rol[]; // muchos usuarios, pueden tener muchos roles
 
     @ManyToMany(
         () => Permiso, { cascade: true }

@@ -1,9 +1,7 @@
 import { IsOptional } from "class-validator";
 import { Type } from "class-transformer";
 
-import { Perfil } from "@app/modules/perfiles/entities/perfil.entity";
-import { Rol } from "@app/modules/roles/entitties/roles.entity";
-import { Permiso } from "@app/modules/permisos/entities/permisos.entity";
+import { Permiso } from "src/services/permisos/entities/permisos.entity";
 
 export class CrearUsuariodto {
 
