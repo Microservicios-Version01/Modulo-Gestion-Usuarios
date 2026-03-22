@@ -1,23 +1,13 @@
 import {
-  BeforeInsert,
   Column,
   CreateDateColumn,
   Entity,
-  JoinColumn,
-  OneToOne,
-  PrimaryColumn,
   PrimaryGeneratedColumn,
   UpdateDateColumn,
-  ManyToMany,
-  JoinTable,
 } from 'typeorm';
-// import { Permiso } from '../../../permisos/entities/permisos.entity';
 
 @Entity('usuario')
 export class Usuario {
-  // NOTE: usuario id?
-  // va a ser un id, normal, no un uuid,
-  // para evitarme problemas por el momento
   @PrimaryGeneratedColumn('uuid')
   id: string;
 

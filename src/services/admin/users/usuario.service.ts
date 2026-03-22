@@ -6,6 +6,9 @@ import { Repository } from 'typeorm';
 import { Usuario } from './entities/user.entity';
 import { PermisosService } from '../permits/permisos.service';
 
+// CHECK: Usar el registerdto?
+import { CrearUsuariodto } from './dto';
+
 @Injectable()
 export class UsuarioService {
   constructor(
@@ -14,7 +17,24 @@ export class UsuarioService {
     private readonly permisoService: PermisosService,
   ) {}
 
-  //* READ
+  // TODO: Cambiar los dto, por interfaces?
+
+  //* CREATE:
+  async create(usuarioDTO: CrearUsuariodto): Promise<Usuario> {
+    //* Caso 1: cascade = true para los permisos
+    const usuarioEntity = this.usuarioRepository.create(usuarioDTO);
+    return await this.usuarioRepository.save(usuarioEntity);
+
+    // IMPORTANT: piensa en la logica de los permisos
+  }
+
+  //* FIND ALL:
+  async findAll(): Promise<Usuario[]> {
+    const usuarios = await this.usuarioRepository.find({});
+    return usuarios;
+  }
+
+  //* FIND by Email:
   async findByEmail(email: string): Promise<Usuario | null> {
     const usuario = await this.usuarioRepository.findOne({
       where: { email },
@@ -22,47 +42,18 @@ export class UsuarioService {
     return usuario;
   }
 
-  async findAll() {
-    const usuarios = await this.usuarioRepository.find({});
-    return usuarios;
-  }
-
-  //* CREATE - UPDATE - DELETE
-  async create(usuarioDTO: any): Promise<Usuario> {
-    //* Caso 1: cascade = true for (perfiles/permisos/roles)
-    const usuarioEntity = this.usuarioRepository.create(usuarioDTO);
-    const newUser = await this.usuarioRepository.save(usuarioEntity);
-    return newUser;
-
-    // IMPORTANT: piensa en la logica del primaryKey del usuario, con los perfiles, roles y permisos
-    // const perfil = await this.perfilService.findByEmail(usuarioDTO.perfil);
-  }
-
-  // TODO
+  // TODO: UPDATE:
   async update() {}
 
+  // MAINTENANCE: DELETE by UUID:
   async delete(id: string) {
-    // const query = this.usuarioRepository.createQueryBuilder('usuario');
-    // usuarioid =
-    // try {
-    //   return await query
-    //               .delete()
-    //               .where({ usuario. })
-    //               .execute;
-    // } catch (error){
-    //   //? Ingresar un logger?
-    //   console.log(error);
-    // }
-  }
-
-  async deleteAll() {
     const query = this.usuarioRepository.createQueryBuilder('usuario');
-
+    // usuarioid =
     try {
-      return await query.delete().execute;
+      return await // .where({ usuario. })
+      query.delete().execute;
     } catch (error) {
-      //? Ingresar un logger?
-      console.log(error);
+      // ingresar logger
     }
   }
 }

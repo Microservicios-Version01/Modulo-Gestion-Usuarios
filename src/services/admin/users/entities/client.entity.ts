@@ -1,6 +1,5 @@
 import { ChildEntity, Column } from 'typeorm';
 import { Usuario } from './user.entity';
-import { IsNotEmpty, IsString, Length } from 'class-validator';
 
 @ChildEntity('Cliente')
 export class Cliente extends Usuario {

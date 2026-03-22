@@ -1,12 +1,10 @@
 import { Controller } from '@nestjs/common';
 import { AuthService } from './auth.service';
 import { MessagePattern, Payload } from '@nestjs/microservices';
-import {
-  RegisterUserDto,
-  LoginUserDto,
-} from '@renzosanchez1357/libreria-compartida-microservicios01';
-// TODO: AGREGAR AUTHENTICATION PASSPORT (Curso Nestjs Normal)
+import { LoginUserDto } from './dto/login-user.dto';
+import { RegisterUserDto } from './dto/register-user.dto';
 
+// TODO: AGREGAR AUTHENTICATION PASSPORT (Curso Nestjs Normal)
 @Controller()
 export class AuthController {
   constructor(private readonly authService: AuthService) {}

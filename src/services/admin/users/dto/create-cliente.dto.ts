@@ -3,10 +3,7 @@ import {
   IsNotEmpty,
   Matches,
   Length,
-  IsEmail,
   IsOptional,
-  IsArray,
-  IsNumber,
 } from 'class-validator';
 import { CrearUsuariodto } from './create-usuario.dto';
 

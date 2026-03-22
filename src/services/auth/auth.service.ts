@@ -1,36 +1,36 @@
 import { Injectable } from '@nestjs/common';
-import { JwtService } from '@nestjs/jwt';
 import { RpcException } from '@nestjs/microservices';
-import {
-  RegisterUserDto,
-  LoginUserDto,
-} from '@renzosanchez1357/libreria-compartida-microservicios01';
+
+import { UsuarioService } from '../admin/users/usuario.service';
+
+import { LoginUserDto, RegisterUserDto } from './dto';
+
 import bcrypt from 'bcrypt';
 import { JwtPayload } from './interfaces/jwt-payload.interface';
+import { JwtService } from '@nestjs/jwt';
 import { envs } from 'src/config';
-import { UsuarioService } from '../admin/users/usuario.service';
 
 @Injectable()
 export class AuthService {
-  // QUESTION: Cual es la diferencia entre una interfaz y un dto?
-
   constructor(
     private readonly jwtService: JwtService,
     private readonly usuarioService: UsuarioService,
   ) {}
 
   /*
+    * DESCRIPCION:
     Se utiliza la libreria bcrypt, para encriptar con un hash las constraseñas de los usuarios,
     un hash, basicamente es un algoritmo de encriptación unidireccional, 
-    es decir, que no se puede desencriptar, sino que 
-    * se compara el hash de la contraseña ingresada con el hash almacenado en la base de datos.
+    es decir, que no se puede desencriptar, sino que,
+    se compara el hash de la contraseña ingresada con el hash almacenado en la base de datos.
   */
 
-  //* METODO CREAR TOKEN CON NUESTRO JWT_SECRET ("FIRMAR")
+  //* FIRMAR TOKEN (Con nuestro JWT_SECRET)
   async signJWT(payload: JwtPayload) {
     return this.jwtService.sign(payload);
   }
 
+  //* VERIFICAR TOKEN
   async verifyToken(token: string) {
     try {
       /* 
@@ -56,7 +56,7 @@ export class AuthService {
 
   //* REGISTRAR USUARIO
   async registerUser(resgisterUserDto: RegisterUserDto) {
-    const { email, name, password } = resgisterUserDto;
+    const { email, username, password } = resgisterUserDto;
 
     try {
       // Busca al usuario
@@ -73,7 +73,7 @@ export class AuthService {
       // Si NO existe, lo crea
       const newUser = await this.usuarioService.create({
         email: email,
-        name: name,
+        username: username,
         //* volvemos la constraseña a un hash, con bcrypt
         password: bcrypt.HashSync(password, 10), // TODO: encriptar / hash
       });
