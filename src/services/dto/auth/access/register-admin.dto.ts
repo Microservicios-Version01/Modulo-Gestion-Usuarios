@@ -1,5 +1,5 @@
 import { IsString, IsOptional } from 'class-validator';
-import { CrearUsuariodto } from './create-usuario.dto';
+import { CrearUsuariodto } from './register-user.dto';
 
 export class CreateAdministradorDto extends CrearUsuariodto {
   @IsString()

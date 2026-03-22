@@ -17,7 +17,7 @@ export class Usuario {
   @Column('text', { unique: true, nullable: false })
   email: string;
 
-  @Column({ unique: true, nullable: false, length: 30 })
+  @Column({ unique: true, nullable: false, length: 30, select: false })
   password: string;
 
   @CreateDateColumn()

@@ -1,21 +1,20 @@
 import {
-  IsEmail,
+  IsNotEmpty,
+  IsOptional,
   IsString,
   IsStrongPassword,
-  MinLength,
+  Length,
 } from 'class-validator';
 
-export class RegisterUserDto {
-  // Crear un regex para el username?
-  @IsString()
-  @MinLength(4)
+export class CrearUsuariodto {
+  @IsOptional()
   username: string;
 
-  @IsString()
-  @IsEmail()
+  @IsOptional()
   email: string;
 
   @IsString()
+  @IsNotEmpty()
   @IsStrongPassword()
   password: string;
 }

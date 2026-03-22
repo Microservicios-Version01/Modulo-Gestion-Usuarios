@@ -3,7 +3,7 @@ import { RpcException } from '@nestjs/microservices';
 
 import { UsuarioService } from '../admin/users/usuario.service';
 
-import { LoginUserDto, RegisterUserDto } from './dto';
+import { LoginUserDto, CrearUsuariodto } from '../dto/auth';
 
 import bcrypt from 'bcrypt';
 import { JwtPayload } from './interfaces/jwt-payload.interface';
@@ -23,15 +23,20 @@ export class AuthService {
     un hash, basicamente es un algoritmo de encriptación unidireccional, 
     es decir, que no se puede desencriptar, sino que,
     se compara el hash de la contraseña ingresada con el hash almacenado en la base de datos.
+      Forma de la solicitud:
+      - Header - tipo de token (JWT)
+      - Payload - datos (email, username, etc)
+      - Firma - hash criptografico firmado con jwtSecret
   */
 
   //* FIRMAR TOKEN (Con nuestro JWT_SECRET)
   async signJWT(payload: JwtPayload) {
-    return this.jwtService.sign(payload);
+    return this.jwtService.sign(payload); // < Crea + firma el token
   }
 
   //* VERIFICAR TOKEN
   async verifyToken(token: string) {
+    // < valida que sea él, regenera token fresco
     try {
       /* 
         Si el token, no obtiene un firma basada en esa llave,
@@ -55,7 +60,7 @@ export class AuthService {
   }
 
   //* REGISTRAR USUARIO
-  async registerUser(resgisterUserDto: RegisterUserDto) {
+  async registerUser(resgisterUserDto: CrearUsuariodto) {
     const { email, username, password } = resgisterUserDto;
 
     try {
@@ -104,16 +109,16 @@ export class AuthService {
       // Si no existe, da error
       if (!user) {
         throw new RpcException({
-          status: 400,
+          status: 404,
           message: 'Credenciales invalidas',
         });
       }
 
-      // Si la constraseña no es correcta, da error
+      //* Comparamos hashes, si no son iguales dara error
       const isPasswordValid = bcrypt.compareSync(password, user.password);
       if (!isPasswordValid) {
         throw new RpcException({
-          status: 400,
+          status: 404,
           message: 'Contraseña no valida',
         });
       }
@@ -127,7 +132,7 @@ export class AuthService {
       };
     } catch (error) {
       throw new RpcException({
-        status: 400,
+        status: 404,
         message: 'Hubo un error al intentar loggear al Usuario',
       });
     }

@@ -7,7 +7,7 @@ import { Usuario } from './entities/user.entity';
 import { PermisosService } from '../permits/permisos.service';
 
 // CHECK: Usar el registerdto?
-import { CrearUsuariodto } from './dto';
+import { CrearUsuariodto } from 'src/services/dto/auth';
 
 @Injectable()
 export class UsuarioService {
@@ -38,6 +38,7 @@ export class UsuarioService {
   async findByEmail(email: string): Promise<Usuario | null> {
     const usuario = await this.usuarioRepository.findOne({
       where: { email },
+      select: { email: true, password: true },
     });
     return usuario;
   }
