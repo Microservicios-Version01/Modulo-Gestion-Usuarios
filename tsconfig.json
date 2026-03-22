@@ -14,7 +14,7 @@
     "sourceMap": true,
     "outDir": "./dist",
     "paths": {
-        "src/*": ["./src/*"] //path alias para mapear imports (comienza desde src/->)
+      "src/*": ["./src/*"] //path alias para mapear imports (comienza desde src/->)
     },
     "incremental": true,
     "skipLibCheck": true,
@@ -23,6 +23,6 @@
     "noImplicitAny": false,
     "strictBindCallApply": false,
     "noFallthroughCasesInSwitch": false,
-
+    "strictPropertyInitialization": false
   }
 }

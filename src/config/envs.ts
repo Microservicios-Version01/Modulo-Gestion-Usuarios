@@ -7,6 +7,7 @@ interface EnvVars {
   PORT: number;
   DATABASE_URL: string;
   NATS_SERVERS: string[]; //Valiacion del los URL[] Nats
+  JWT_SECRET: string;
 
   // QUESTION: Es necesario validar esto ⬇ ? 
   DB_NAME: string;
@@ -25,6 +26,7 @@ const envsSchema = joi
 
     NATS_SERVERS: joi.array().items(joi.string()).required(),
     //Se esta SOBREescribiendo la propiedad NATS_SERVERS, sacandola de ...process.env, con el split, pasandola a un array
+    JWT_SECRET: joi.string().required(),
   })
   .unknown(true);
 
@@ -43,8 +45,8 @@ const envVars: EnvVars = value;
 export const envs = {
   port: envVars.PORT,
   databaseUrl: envVars.DATABASE_URL,
-
   natsServers: envVars.NATS_SERVERS,
+  jwtSecret: envVars.JWT_SECRET,
 };
 
 /* 
