@@ -26,6 +26,15 @@ export class UsuarioService {
     return await this.usuarioRepository.save(usuarioEntity);
 
     // IMPORTANT: piensa en la logica de los permisos
+    /*
+      Con cascade: true funciona así:
+        const nuevoUsuario = {
+          username: "juan",
+          email: "juan@mail.com",
+          permisos: [{ id: 1 }, { id: 2 }] // Permisos se asocian automáticamente
+        };
+        await usuarioRepository.save(nuevoUsuario);
+    */
   }
 
   //* FIND ALL:

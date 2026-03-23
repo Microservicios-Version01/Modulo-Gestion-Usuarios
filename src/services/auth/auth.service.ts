@@ -18,12 +18,18 @@ export class AuthService {
   ) {}
 
   /*
-    * DESCRIPCION:
+    * JWT TOKEN:
+    Sirve para verificar y mantener activa la sesion del usuario,
+    el token, tiene fecha de expiración,
+    por eso se tiene que regenerar de vez en cuando al verificarse.
+
+    * ENCRIPTACION:
     Se utiliza la libreria bcrypt, para encriptar con un hash las constraseñas de los usuarios,
     un hash, basicamente es un algoritmo de encriptación unidireccional, 
     es decir, que no se puede desencriptar, sino que,
     se compara el hash de la contraseña ingresada con el hash almacenado en la base de datos.
-      Forma de la solicitud:
+
+    * Forma de la solicitud:
       - Header - tipo de token (JWT)
       - Payload - datos (email, username, etc)
       - Firma - hash criptografico firmado con jwtSecret
@@ -36,7 +42,7 @@ export class AuthService {
 
   //* VERIFICAR TOKEN
   async verifyToken(token: string) {
-    // < valida que sea él, regenera token fresco
+    // Valida que sea él, regenera token fresco
     try {
       /* 
         Si el token, no obtiene un firma basada en esa llave,
