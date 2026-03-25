@@ -1,12 +1,15 @@
 import { Injectable } from '@nestjs/common';
 import { RpcException } from '@nestjs/microservices';
 
-import { UsuarioService } from '../admin/users/usuario.service';
-
-import { LoginUserDto, CrearUsuariodto } from '../dto/auth';
+import { UsuarioService } from '../users/usuario.service';
 
 import bcrypt from 'bcrypt';
-import { JwtPayload } from './interfaces/jwt-payload.interface';
+import {
+  JwtPayload,
+  IRegisterUser,
+  ILoginUser,
+  IChangePassword,
+} from '../../common/interfaces';
 import { JwtService } from '@nestjs/jwt';
 import { envs } from 'src/config';
 
@@ -37,7 +40,7 @@ export class AuthService {
 
   //* FIRMAR TOKEN (Con nuestro JWT_SECRET)
   async signJWT(payload: JwtPayload) {
-    return this.jwtService.sign(payload); // < Crea + firma el token
+    return this.jwtService.sign(payload); // < Crea + firma el jwt
   }
 
   //* VERIFICAR TOKEN
@@ -66,8 +69,8 @@ export class AuthService {
   }
 
   //* REGISTRAR USUARIO
-  async registerUser(resgisterUserDto: CrearUsuariodto) {
-    const { email, username, password } = resgisterUserDto;
+  async registerUser(resgisterUser: IRegisterUser) {
+    const { email, username, password } = resgisterUser;
 
     try {
       // Busca al usuario
@@ -86,7 +89,7 @@ export class AuthService {
         email: email,
         username: username,
         //* volvemos la constraseña a un hash, con bcrypt
-        password: bcrypt.HashSync(password, 10), // TODO: encriptar / hash
+        password: bcrypt.hashSync(password, 10),
       });
 
       // Retorna al usuario creado
@@ -105,8 +108,8 @@ export class AuthService {
   }
 
   //* LOGIN USUARIO
-  async loginUser(loginUserDto: LoginUserDto) {
-    const { email, password } = loginUserDto;
+  async loginUser(loginUser: ILoginUser) {
+    const { email, password } = loginUser;
 
     try {
       // Busca al usuario
@@ -140,6 +143,46 @@ export class AuthService {
       throw new RpcException({
         status: 404,
         message: 'Hubo un error al intentar loggear al Usuario',
+      });
+    }
+  }
+
+  //* CAMBIAR CONTRASEÑA
+  async changePassword(data: IChangePassword) {
+    const { id, oldPassword, newPassword } = data;
+
+    try {
+      // Buscamos al usuario incluyendo la contraseña (select: false en la entidad)
+      const user = await this.usuarioService.findByUUID(id);
+
+      if (!user) {
+        throw new RpcException({
+          status: 404,
+          message: 'Usuario no encontrado',
+        });
+      }
+
+      // Verificamos que la contraseña anterior sea correcta, para permitir el cambio
+      const isOldPasswordValid = bcrypt.compareSync(oldPassword, user.password);
+      if (!isOldPasswordValid) {
+        throw new RpcException({
+          status: 400,
+          message: 'La contraseña es incorrecta',
+        });
+      }
+
+      // Hasheamos la nueva y la guardamos
+      const hashedNew = bcrypt.hashSync(newPassword, 10);
+      await this.usuarioService.updatePassword(id, hashedNew);
+
+      return {
+        status: 200,
+        message: 'Contraseña actualizada correctamente',
+      };
+    } catch (error) {
+      throw new RpcException({
+        status: 500,
+        message: 'Error al cambiar la contraseña',
       });
     }
   }

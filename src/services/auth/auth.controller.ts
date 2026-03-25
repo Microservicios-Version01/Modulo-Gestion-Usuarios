@@ -1,10 +1,12 @@
 import { Controller } from '@nestjs/common';
 import { AuthService } from './auth.service';
 import { MessagePattern, Payload } from '@nestjs/microservices';
-import { LoginUserDto } from '../dto/auth/access/login-user.dto';
-import { CrearUsuariodto } from '../dto/auth/access/register-user.dto';
+import {
+  LoginUserDto,
+  CrearUsuariodto,
+  ChangePasswordDto,
+} from '../../common/dto';
 
-// TODO: AGREGAR AUTHENTICATION PASSPORT (Curso Nestjs Normal)
 @Controller()
 export class AuthController {
   constructor(private readonly authService: AuthService) {}
@@ -22,5 +24,10 @@ export class AuthController {
   @MessagePattern('auth.verify.user')
   verifyToken(@Payload() token: string) {
     return this.authService.verifyToken(token);
+  }
+
+  @MessagePattern('auth.change.password')
+  changePassword(@Payload() changePasswordDto: ChangePasswordDto) {
+    return this.authService.changePassword(changePasswordDto);
   }
 }

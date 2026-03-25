@@ -4,8 +4,8 @@ import { Injectable, UnauthorizedException } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
-import { Usuario } from 'src/services/admin/users/entities/user.entity';
-import { JwtPayload } from '../interfaces/jwt-payload.interface';
+import { Usuario } from 'src/services/users/entities/user.entity';
+import { JwtPayload } from '../../../common/interfaces/jwt-payload.interface';
 
 // docs: https://docs.nestjs.com/recipes/passport#implementing-passport-jwt
 /*
@@ -30,9 +30,9 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
   }
 
   async validate(payload: JwtPayload): Promise<Usuario> {
-    const { email } = payload;
+    const { id } = payload;
     const user = await this.userRepository.findOne({
-      where: { email },
+      where: { id },
     });
 
     // No encuentra usuario
@@ -42,11 +42,9 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
 
     // Usuario no activo
     if (!user.isActive) {
-      throw new UnauthorizedException('Token not valid');
+      throw new UnauthorizedException('User is inactive, talk with an admin');
     }
 
     return user;
-
-    // return { userId: payload.sub, username: payload.username };
   }
 }

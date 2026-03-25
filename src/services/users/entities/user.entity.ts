@@ -1,4 +1,6 @@
 import {
+  BeforeInsert,
+  BeforeUpdate,
   Column,
   CreateDateColumn,
   Entity,
@@ -8,6 +10,8 @@ import {
 
 @Entity('usuario')
 export class Usuario {
+  // TODO: Crear perfiles e ingresar imagenes
+
   @PrimaryGeneratedColumn('uuid')
   id: string;
 
@@ -31,4 +35,14 @@ export class Usuario {
 
   @Column({ default: 'cliente' })
   tipo: 'cliente' | 'administrador';
+
+  @BeforeInsert()
+  checkFieldsBeforeInsert() {
+    this.email = this.email.toLowerCase().trim();
+  }
+
+  @BeforeUpdate()
+  checkFieldsBeforeUpdate() {
+    this.checkFieldsBeforeInsert();
+  }
 }
