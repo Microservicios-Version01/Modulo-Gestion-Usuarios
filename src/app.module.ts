@@ -4,7 +4,6 @@ import { ConfigModule, ConfigService } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
 
 import { UsuarioModule } from './services/users/usuario.module';
-import { PermisosModule } from './services/admin/permits/permisos.module';
 import { AuthModule } from './services/auth/auth.module';
 
 @Module({
@@ -22,7 +21,6 @@ import { AuthModule } from './services/auth/auth.module';
     }),
     AuthModule,
     UsuarioModule,
-    PermisosModule,
   ],
   controllers: [],
   providers: [],

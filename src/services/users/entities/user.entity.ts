@@ -5,9 +5,20 @@ import {
   CreateDateColumn,
   Entity,
   PrimaryGeneratedColumn,
+  TableInheritance,
   UpdateDateColumn,
 } from 'typeorm';
 
+@TableInheritance({
+  column: {
+    name: 'tipo',
+    type: 'varchar',
+  },
+  pattern: 'STI',
+  /*
+    Por ahora typeORM no permite la herencia por tablas separadas, tambien puedes optar por usar relaciones de tabla 1 a 1 de cliente/admin a usuario
+  */
+})
 @Entity('usuario')
 export class Usuario {
   // TODO: Crear perfiles e ingresar imagenes

@@ -2,10 +2,9 @@ import { ExtractJwt, Strategy } from 'passport-jwt';
 import { PassportStrategy } from '@nestjs/passport';
 import { Injectable, UnauthorizedException } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
-import { InjectRepository } from '@nestjs/typeorm';
-import { Repository } from 'typeorm';
 import { Usuario } from 'src/services/users/entities/user.entity';
 import { JwtPayload } from '../../../common/interfaces/jwt-payload.interface';
+import { UsuarioService } from 'src/services/users/usuario.service';
 
 // docs: https://docs.nestjs.com/recipes/passport#implementing-passport-jwt
 /*
@@ -18,8 +17,7 @@ import { JwtPayload } from '../../../common/interfaces/jwt-payload.interface';
 @Injectable()
 export class JwtStrategy extends PassportStrategy(Strategy) {
   constructor(
-    @InjectRepository(Usuario)
-    private readonly userRepository: Repository<Usuario>,
+    private readonly usuarioService: UsuarioService,
     configService: ConfigService,
   ) {
     super({
@@ -30,10 +28,7 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
   }
 
   async validate(payload: JwtPayload): Promise<Usuario> {
-    const { id } = payload;
-    const user = await this.userRepository.findOne({
-      where: { id },
-    });
+    const user = await this.usuarioService.findByUUID(payload.id);
 
     // No encuentra usuario
     if (!user) {

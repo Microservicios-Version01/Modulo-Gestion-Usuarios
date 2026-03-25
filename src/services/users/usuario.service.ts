@@ -25,7 +25,7 @@ export class UsuarioService {
     const usuarios = await this.usuarioRepository.find();
     return usuarios;
   }
-
+  // WARNING: Cuando realizes un findOne, JAMAS regresar el password
   //* FIND by UUID:
   async findByUUID(id: string): Promise<Usuario | null> {
     const usuario = await this.usuarioRepository.findOne({
@@ -34,7 +34,6 @@ export class UsuarioService {
         id: true,
         email: true,
         username: true,
-        password: true,
         isActive: true,
         tipo: true,
       },

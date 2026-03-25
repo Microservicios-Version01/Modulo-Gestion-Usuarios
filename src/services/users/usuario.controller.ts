@@ -2,8 +2,6 @@ import { Controller } from '@nestjs/common';
 import { MessagePattern, Payload } from '@nestjs/microservices';
 import { UsuarioService } from './usuario.service';
 import { UpdateUsuarioDto } from '../../common/dto';
-import { ValidRoles } from 'src/common/interfaces';
-import { Auth } from '../auth/decorators/auth.decorator';
 
 @Controller()
 export class UsuarioController {
@@ -11,21 +9,18 @@ export class UsuarioController {
 
   //* FIND by UUID:
   @MessagePattern('usuario.getOne')
-  @Auth(ValidRoles.moderador)
   getUsuario(@Payload() id: string) {
     return this.usuarioService.findByUUID(id);
   }
 
   //* FIND ALL:
   @MessagePattern('usuario.getAll')
-  @Auth(ValidRoles.moderador)
   getAllUsuarios() {
     return this.usuarioService.findAll();
   }
 
   //* UPDATE:
   @MessagePattern('usuario.update')
-  @Auth()
   updateUsuario(
     @Payload() payload: { id: string; usuarioDto: UpdateUsuarioDto },
   ) {
@@ -34,7 +29,6 @@ export class UsuarioController {
 
   //* DELETE by UUID:
   @MessagePattern('usuario.delete')
-  @Auth(ValidRoles.moderador)
   deleteUsuario(@Payload() id: string) {
     return this.usuarioService.delete(id);
   }

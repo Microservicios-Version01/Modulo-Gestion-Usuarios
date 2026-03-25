@@ -8,7 +8,7 @@ export function Auth(...roles: ValidRoles[]) {
   // Apply decorators combina los 3 decoradores en uno solo, asi en lugar de escribir
   return applyDecorators(
     MetaRoles(...roles), // guarda los metadatos de los roles
-    UseGuards(AuthGuard, UserRoleGuard), // activa los guards
+    UseGuards(AuthGuard('jwt'), UserRoleGuard), // activa los guards
     /*
       - El AuthGuard, verifica que el usuario este authenticado leyendo el JWT del token.
         : basicamente funciona con passport para manejar la authenticacion, utilizando la estrategia(JWT) que indiques
