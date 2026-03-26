@@ -1,8 +1,9 @@
-export type { JwtPayload } from './jwt-payload.interface';
-export { ValidRoles } from './valid-roles';
 export type {
   IRegisterUser,
+  IRegisterClient,
+  IRegisterAdmin,
   ILoginUser,
   IUpdateUser,
   IChangePassword,
+  JwtPayload,
 } from './auth.interfaces';

@@ -6,9 +6,10 @@ import { UsuarioService } from '../users/usuario.service';
 import bcrypt from 'bcrypt';
 import {
   JwtPayload,
-  IRegisterUser,
   ILoginUser,
   IChangePassword,
+  IRegisterAdmin,
+  IRegisterClient,
 } from '../../common/interfaces';
 import { JwtService } from '@nestjs/jwt';
 import { envs } from 'src/config';
@@ -68,9 +69,9 @@ export class AuthService {
     }
   }
 
-  //* REGISTRAR USUARIO
-  async registerUser(resgisterUser: IRegisterUser) {
-    const { email, username, password } = resgisterUser;
+  //* REGISTRAR CLIENTE
+  async registerClient(resgisterClient: IRegisterClient) {
+    const { email, username, password } = resgisterClient;
 
     try {
       // Busca al usuario
@@ -80,7 +81,7 @@ export class AuthService {
       if (user) {
         throw new RpcException({
           status: 400,
-          message: 'Usuario ya existe',
+          message: 'El email del usuario ya existe',
         });
       }
 
@@ -102,7 +103,49 @@ export class AuthService {
     } catch (error) {
       throw new RpcException({
         status: 400,
-        message: 'Hubo un error al intentar registrar al Usuario',
+        message: error,
+      });
+    }
+  }
+
+  //* REGISTRAR ADMINISTRADOR
+  async registerAdmin(resgisterAdmin: IRegisterAdmin) {
+    const { email, username, password, cargo, fullName, edad } = resgisterAdmin;
+
+    try {
+      // Busca al usuario
+      const user = await this.usuarioService.findByEmail(email);
+
+      // Si existe, saca error
+      if (user) {
+        throw new RpcException({
+          status: 400,
+          message: 'El email del usuario ya existe',
+        });
+      }
+
+      // Si NO existe, lo crea
+      const newUser = await this.usuarioService.createAdmin({
+        email: email,
+        username: username,
+        //* volvemos la constraseña a un hash, con bcrypt
+        password: bcrypt.hashSync(password, 10),
+        cargo: cargo,
+        fullName: fullName,
+        edad: edad,
+      });
+
+      // Retorna al usuario creado
+      const { password: __, ...rest } = newUser;
+
+      return {
+        user: rest,
+        token: await this.signJWT(rest),
+      };
+    } catch (error) {
+      throw new RpcException({
+        status: 400,
+        message: error,
       });
     }
   }
@@ -148,12 +191,12 @@ export class AuthService {
   }
 
   //* CAMBIAR CONTRASEÑA
-  async changePassword(data: IChangePassword) {
-    const { id, oldPassword, newPassword } = data;
+  async changePassword(changePassword: IChangePassword) {
+    const { id, oldPassword, newPassword } = changePassword;
 
     try {
       // Buscamos al usuario incluyendo la contraseña (select: false en la entidad)
-      const user = await this.usuarioService.findByUUID(id);
+      const user = await this.usuarioService.findByUUIDWithPassword(id);
 
       if (!user) {
         throw new RpcException({
@@ -164,6 +207,7 @@ export class AuthService {
 
       // Verificamos que la contraseña anterior sea correcta, para permitir el cambio
       const isOldPasswordValid = bcrypt.compareSync(oldPassword, user.password);
+
       if (!isOldPasswordValid) {
         throw new RpcException({
           status: 400,

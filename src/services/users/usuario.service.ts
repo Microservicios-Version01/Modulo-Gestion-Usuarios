@@ -1,23 +1,58 @@
-import { Injectable } from '@nestjs/common';
+import { HttpStatus, Injectable } from '@nestjs/common';
 import { RpcException } from '@nestjs/microservices';
 
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 
 import { Usuario } from './entities/user.entity';
-import { IRegisterUser, IUpdateUser } from 'src/common/interfaces';
+import { Cliente } from './entities/client.entity';
+import { Administrador } from './entities/admin.entity';
+
+import {
+  IUpdateUser,
+  IRegisterAdmin,
+  IRegisterClient,
+} from 'src/common/interfaces/auth.interfaces';
 
 @Injectable()
 export class UsuarioService {
   constructor(
     @InjectRepository(Usuario)
     private readonly usuarioRepository: Repository<Usuario>,
+
+    @InjectRepository(Cliente)
+    private readonly clientRepository: Repository<Cliente>,
+
+    @InjectRepository(Administrador)
+    private readonly adminiRepository: Repository<Administrador>,
   ) {}
 
-  //* CREATE:
-  async create(usuarioDTO: IRegisterUser): Promise<Usuario> {
-    const usuarioEntity = this.usuarioRepository.create(usuarioDTO);
-    return await this.usuarioRepository.save(usuarioEntity);
+  //* CREATE CLIENT:
+  async create(clientDTO: IRegisterClient): Promise<Cliente> {
+    // Validar que username no exista
+    const existingUser = await this.findByUsername(clientDTO.username);
+    if (existingUser) {
+      throw new RpcException({
+        message: 'Usuario ya existe',
+      });
+    }
+    const clientEntity = this.clientRepository.create(clientDTO);
+    return await this.clientRepository.save(clientEntity);
+  }
+
+  //* CREATE ADMIN:
+  async createAdmin(adminDTO: IRegisterAdmin): Promise<Administrador> {
+    // Validar que username no exista
+    const existingUser = await this.findByUsername(adminDTO.username);
+    if (existingUser) {
+      throw new RpcException({
+        status: 409,
+        message: 'Usuario ya existe',
+      });
+    }
+    const adminEntity = this.adminiRepository.create(adminDTO);
+
+    return await this.adminiRepository.save(adminEntity);
   }
 
   //* FIND ALL:
@@ -25,6 +60,7 @@ export class UsuarioService {
     const usuarios = await this.usuarioRepository.find();
     return usuarios;
   }
+
   // WARNING: Cuando realizes un findOne, JAMAS regresar el password
   //* FIND by UUID:
   async findByUUID(id: string): Promise<Usuario | null> {
@@ -35,6 +71,20 @@ export class UsuarioService {
         email: true,
         username: true,
         isActive: true,
+        tipo: true,
+      },
+    });
+    return usuario;
+  }
+  async findByUUIDWithPassword(id: string): Promise<Usuario | null> {
+    const usuario = await this.usuarioRepository.findOne({
+      where: { id },
+      select: {
+        id: true,
+        email: true,
+        username: true,
+        isActive: true,
+        password: true,
         tipo: true,
       },
     });
@@ -52,7 +102,16 @@ export class UsuarioService {
         password: true,
         isActive: true,
         tipo: true,
+        cargo: true,
       },
+    });
+    return usuario;
+  }
+
+  //* FIND by USERNAME:
+  async findByUsername(username: string): Promise<Usuario | null> {
+    const usuario = await this.usuarioRepository.findOne({
+      where: { username: username.trim() },
     });
     return usuario;
   }
@@ -77,18 +136,28 @@ export class UsuarioService {
   }
 
   //* UPDATE PASSWORD (llamado desde auth.service tras validar contraseña anterior):
-  async updatePassword(id: string, hashedPassword: string): Promise<void> {
+  async updatePassword(id: string, hashedPassword: string) {
     await this.usuarioRepository.update(id, { password: hashedPassword });
   }
 
   //* SOFT DELETE (desactiva al usuario, no lo elimina de la BD):
-  async delete(id: string): Promise<void> {
+  async delete(id: string) {
     const user = await this.findByUUID(id);
 
     if (!user) {
       throw new RpcException({ status: 404, message: 'Usuario no encontrado' });
     }
 
-    await this.usuarioRepository.update(id, { isActive: false });
+    await this.usuarioRepository.update(id, {
+      isActive: false,
+    });
+
+    const deletedUser = await this.findByUUID(id);
+
+    return {
+      message: `Usuario con id #${id} fue eliminado exitosamente`,
+      data: deletedUser,
+      status: HttpStatus.OK,
+    };
   }
 }

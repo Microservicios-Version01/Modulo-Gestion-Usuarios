@@ -3,14 +3,13 @@ import {
   IsOptional,
   IsString,
   IsStrongPassword,
-  Length,
 } from 'class-validator';
 
-export class CrearUsuariodto {
-  @IsOptional()
+export class RegisterUserDto {
+  @IsNotEmpty()
   username: string;
 
-  @IsOptional()
+  @IsNotEmpty()
   email: string;
 
   @IsString()

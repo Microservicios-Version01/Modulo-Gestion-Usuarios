@@ -1,10 +1,16 @@
 import { ChildEntity, Column } from 'typeorm';
 import { Usuario } from './user.entity';
 
-@ChildEntity('administrador')
+@ChildEntity('Administrador')
 export class Administrador extends Usuario {
-  @Column({ nullable: false })
-  cargo: string;
+  @Column({ nullable: false, length: 80 })
+  fullName: string;
+
+  @Column({ nullable: true })
+  foto?: string;
+
+  @Column({ nullable: true, length: 2 })
+  edad?: string;
 
   // @Column({ nullable: true })
   // departamento: string;

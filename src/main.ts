@@ -7,7 +7,7 @@ import { MicroserviceOptions, Transport } from '@nestjs/microservices';
 async function bootstrap() {
   // const app = await NestFactory.create(AppModule);
 
-  const logger = new Logger(`Products-Main`);
+  const logger = new Logger(`Users-Main`);
 
   if (process.env.NODE_ENV !== 'production') {
     const app = await NestFactory.create(AppModule);

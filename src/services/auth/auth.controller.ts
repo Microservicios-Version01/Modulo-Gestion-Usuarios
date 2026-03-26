@@ -3,17 +3,23 @@ import { AuthService } from './auth.service';
 import { MessagePattern, Payload } from '@nestjs/microservices';
 import {
   LoginUserDto,
-  CrearUsuariodto,
   ChangePasswordDto,
+  RegisterAdminDto,
+  RegisterClientDto,
 } from '../../common/dto';
 
 @Controller()
 export class AuthController {
   constructor(private readonly authService: AuthService) {}
 
-  @MessagePattern('auth.register.user')
-  registerUser(@Payload() registerUserDto: CrearUsuariodto) {
-    return this.authService.registerUser(registerUserDto);
+  @MessagePattern('auth.register.client')
+  registerUser(@Payload() registerClientDto: RegisterClientDto) {
+    return this.authService.registerClient(registerClientDto);
+  }
+
+  @MessagePattern('auth.register.admin')
+  registerAdmin(@Payload() registerAdminDto: RegisterAdminDto) {
+    return this.authService.registerAdmin(registerAdminDto);
   }
 
   @MessagePattern('auth.login.user')

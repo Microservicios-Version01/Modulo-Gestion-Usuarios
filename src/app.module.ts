@@ -4,10 +4,12 @@ import { ConfigModule, ConfigService } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
 
 import { UsuarioModule } from './services/users/usuario.module';
+import { NatsModule } from './config/transports/nats.module';
 import { AuthModule } from './services/auth/auth.module';
 
 @Module({
   imports: [
+    AuthModule,
     ConfigModule.forRoot(),
     TypeOrmModule.forRoot({
       type: 'postgres',
@@ -19,12 +21,9 @@ import { AuthModule } from './services/auth/auth.module';
       autoLoadEntities: true,
       synchronize: true,
     }),
-    AuthModule,
     UsuarioModule,
   ],
   controllers: [],
   providers: [],
 })
-export class AppModule {
-  constructor(private readonly configService: ConfigService) {}
-}
+export class AppModule {}

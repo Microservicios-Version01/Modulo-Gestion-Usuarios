@@ -21,7 +21,7 @@ import {
 })
 @Entity('usuario')
 export class Usuario {
-  // TODO: Crear perfiles e ingresar imagenes
+  // TODO: Ingresar imagenes
 
   @PrimaryGeneratedColumn('uuid')
   id: string;
@@ -32,7 +32,7 @@ export class Usuario {
   @Column('text', { unique: true, nullable: false })
   email: string;
 
-  @Column({ unique: true, nullable: false, length: 30, select: false })
+  @Column({ unique: true, nullable: false, length: 255, select: false })
   password: string;
 
   @CreateDateColumn()
@@ -44,8 +44,11 @@ export class Usuario {
   @Column('bool', { nullable: false, default: true })
   isActive: boolean;
 
-  @Column({ default: 'cliente' })
-  tipo: 'cliente' | 'administrador';
+  @Column()
+  tipo: 'Usuario' | 'Cliente' | 'Administrador';
+
+  @Column({ nullable: true })
+  cargo?: string;
 
   @BeforeInsert()
   checkFieldsBeforeInsert() {

@@ -5,11 +5,11 @@ import {
   Length,
   IsOptional,
 } from 'class-validator';
-import { CrearUsuariodto } from './register-user.dto';
+import { RegisterUserDto } from './register-user.dto';
 
-export class CreateClienteDto extends CrearUsuariodto {
+export class RegisterClientDto extends RegisterUserDto {
   @IsString()
-  @IsNotEmpty()
+  @IsOptional()
   @Length(3, 80)
   @Matches(
     /^[a-zA-ZáéíóúÁÉÍÓÚàèìòùÀÈÌÒÙñÑüÜ]+(?:\s[a-zA-ZáéíóúÁÉÍÓÚàèìòùÀÈÌÒÙñÑüÜ]+){1,6}$/,
@@ -19,16 +19,16 @@ export class CreateClienteDto extends CrearUsuariodto {
         'El nombre completo solo puede contener letras y espacios simples (entre 2 y 7 palabras)',
     },
   )
-  fullName: string;
-
-  // @IsString()
-  // @IsOptional()
-  // foto?: string;
+  fullName?: string;
 
   @IsString()
-  @IsNotEmpty()
+  @IsOptional()
+  foto?: string;
+
+  @IsString()
+  @IsOptional()
   @Length(1, 3)
-  edad: string;
+  edad?: string;
 
   @IsString()
   @IsOptional()
