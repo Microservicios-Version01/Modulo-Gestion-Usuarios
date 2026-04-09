@@ -34,6 +34,11 @@ export class RegisterAdminDto extends RegisterUserDto {
   @IsOptional()
   cargo?: string;
 
+  @IsString()
+  @IsOptional()
+  @Length(10, 15)
+  telefono?: string;
+
   // @IsString()
   // @IsOptional()
   // departamento?: string;

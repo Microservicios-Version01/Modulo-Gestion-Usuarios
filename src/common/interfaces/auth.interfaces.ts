@@ -2,6 +2,7 @@ export interface IRegisterUser {
   email: string;
   username: string;
   password: string;
+  tipo?: string;
 }
 export interface IRegisterAdmin {
   email: string;
@@ -11,6 +12,7 @@ export interface IRegisterAdmin {
   fullName: string;
   foto?: string;
   edad?: string;
+  tipo?: string;
 }
 
 export interface IRegisterClient {
@@ -21,6 +23,7 @@ export interface IRegisterClient {
   foto?: string;
   edad?: string;
   google_id?: string;
+  tipo?: string;
 }
 
 export interface ILoginUser {

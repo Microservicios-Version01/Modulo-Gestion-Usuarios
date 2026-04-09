@@ -1,0 +1,60 @@
+name: Microservicios-Version01-Action-CI
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  build-and-deploy:
+    #* Define al runner donde correra el job, segun sus etiquetas (en este caso, self-hosted)
+    runs-on: [self-hosted, Linux, X64]
+
+    env:
+      #* Se indica la imagen, y su archivo de despliegue de este repositorio
+      IMAGE_NAME: zamus1357/rsy-users-service
+      DEPLOYMENT_FILE: kubernetes/projecto/templates/deployments/services/users-deployment.yml
+
+    steps:
+      #* El runner, clona el repo actual, para construir la imagen
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+        # Se pasa el token, mediante un echo, para que no quede visible en los logs del runner
+      - name: Login to DockerHub
+        run: echo "${{ secrets.DOCKERHUB_TOKEN }}" | docker login -u zamus1357 --password-stdin
+
+      #* Construye la imagen de docker, asignandole un tag a la imagen, con el hash del commit, y otra version de la imagen con el hash de latest
+      - name: Build image
+        run: |
+          docker build -f dockerfile.prod -t $IMAGE_NAME:${{ github.sha }} -t $IMAGE_NAME:latest .
+
+      #* Sube ambas imagenes a docker hub, (la imagen con el hash del commit, y la imagen latest)
+      - name: Push image
+        run: |
+          docker push $IMAGE_NAME:${{ github.sha }}
+          docker push $IMAGE_NAME:latest
+
+      #* Se clona el repositorio del Launcher, para actualizarlo
+      - name: Update Launcher repo
+        run: |
+          #? Se clona el repositorio(en un archivo temporal) usando un token de acceso, para luego actualizarlo haciendo un commit
+          git clone https://x-access-token:${{ secrets.LAUNCHER_REPO_TOKEN }}@github.com/Microservicios-Version01/microservices-launcher.git /tmp/launcher
+          cd /tmp/launcher
+
+          #? Dentro del archivo de despligue(el yaml de deployment), se cambia el tag de la imagen con el hash del nuevo commit
+          sed -i "s|image: $IMAGE_NAME.*|image: $IMAGE_NAME:${{ github.sha }}|" $DEPLOYMENT_FILE
+
+          #? Git, requiere una identidad para hacer commits, el nombre e email son convenciones, para indicar que el runner lo hizo
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+
+          #? Dentro del repositorio clonado(launcher), se realiza el commit y el push del cambio
+          git add .
+          git commit -m "ci: update $IMAGE_NAME to ${{ github.sha }}"
+          git push
+
+      #* Elimina archivos temporales, basicamente el launcher repo clonado
+      - name: Cleanup
+        if: always() # Significa, que corre siempre, aun asi, los anteriores fallen
+        run: rm -rf /tmp/launcher
+        # Solo necesita borrar este repositorio, por que el original(el que se ejecuta del job), lo gestiona el mismo runner

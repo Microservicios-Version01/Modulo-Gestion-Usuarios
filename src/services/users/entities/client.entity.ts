@@ -14,6 +14,9 @@ export class Cliente extends Usuario {
   edad?: string;
 
   @Column({ nullable: true })
+  telefono?: number;
+
+  @Column({ nullable: true })
   google_id?: string;
 
   // @Column({ nullable: true, type: 'decimal', precision: 5, scale: 2 })

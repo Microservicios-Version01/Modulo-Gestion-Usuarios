@@ -6,6 +6,7 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { UsuarioModule } from './services/users/usuario.module';
 import { NatsModule } from './config/transports/nats.module';
 import { AuthModule } from './services/auth/auth.module';
+import { SeedModule } from './seed/seed.module';
 
 @Module({
   imports: [
@@ -22,6 +23,7 @@ import { AuthModule } from './services/auth/auth.module';
       synchronize: true,
     }),
     UsuarioModule,
+    SeedModule,
   ],
   controllers: [],
   providers: [],

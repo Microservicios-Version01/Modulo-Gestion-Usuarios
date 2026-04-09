@@ -91,6 +91,7 @@ export class AuthService {
         username: username,
         //* volvemos la constraseña a un hash, con bcrypt
         password: bcrypt.hashSync(password, 10),
+        tipo: 'Cliente',
       });
 
       // Retorna al usuario creado
@@ -133,6 +134,7 @@ export class AuthService {
         cargo: cargo,
         fullName: fullName,
         edad: edad,
+        tipo: 'Administrador',
       });
 
       // Retorna al usuario creado

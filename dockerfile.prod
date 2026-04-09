@@ -17,7 +17,6 @@ RUN pnpm install
 
 COPY . .
 
-# RUN pnpm prisma generate
 RUN pnpm run build
 
 RUN pnpm store prune
@@ -33,12 +32,12 @@ COPY --from=builder /usr/src/app/dist ./dist
 COPY --from=builder /usr/src/app/node_modules ./node_modules
 COPY --from=builder /usr/src/app/package*.json ./
 COPY --from=builder /usr/src/app/pnpm-lock.yaml ./
-# COPY --from=builder /usr/src/app/prisma ./prisma
-# COPY --from=builder /usr/src/app/prisma.config.ts ./prisma.config.ts
 
 ENV NODE_ENV=production
 
 USER node
 
+
 EXPOSE 3000
-# CMD [ "sh", "-c", "pnpm prisma migrate deploy && node dist/src/main.js" ]
+# por alguna razon, en el de ms de usuarios, su outdir es puramente dist>, y no dist>src 
+CMD [ "sh", "-c", "node dist/main.js" ]

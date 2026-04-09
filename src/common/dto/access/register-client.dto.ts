@@ -32,5 +32,10 @@ export class RegisterClientDto extends RegisterUserDto {
 
   @IsString()
   @IsOptional()
-  google_id?: string;
+  @Length(10, 15)
+  telefono?: string;
+
+  // @IsString()
+  // @IsOptional()
+  // google_id?: string;
 }

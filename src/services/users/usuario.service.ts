@@ -14,6 +14,10 @@ import {
   IRegisterClient,
 } from 'src/common/interfaces/auth.interfaces';
 
+/* WARNING
+Puedes fijarte el payload al firmar el jwt, no me acuerdo bien como se guardo el cargo dentro del payload (me refiero al flujo), solo modifique los dto y las interfaces de Admin, para que pueda ingresar el cargo a la firma, (no se por que no lo hacia).
+*/
+// NOTE: Como crear migraciones en typeORM?
 @Injectable()
 export class UsuarioService {
   constructor(
@@ -41,16 +45,17 @@ export class UsuarioService {
   }
 
   //* CREATE ADMIN:
-  async createAdmin(adminDTO: IRegisterAdmin): Promise<Administrador> {
+  async createAdmin(admin: IRegisterAdmin): Promise<Administrador> {
     // Validar que username no exista
-    const existingUser = await this.findByUsername(adminDTO.username);
+    const existingUser = await this.findByUsername(admin.username);
     if (existingUser) {
       throw new RpcException({
         status: 409,
         message: 'Usuario ya existe',
       });
     }
-    const adminEntity = this.adminiRepository.create(adminDTO);
+
+    const adminEntity = this.adminiRepository.create(admin);
 
     return await this.adminiRepository.save(adminEntity);
   }
@@ -117,14 +122,17 @@ export class UsuarioService {
   }
 
   //* UPDATE (datos generales, sin contraseña):
-  async update(id: string, data: IUpdateUser): Promise<Usuario> {
+  async update(id: string, updatedUser: IUpdateUser): Promise<Usuario> {
     const user = await this.findByUUID(id);
 
     if (!user) {
-      throw new RpcException({ status: 404, message: 'Usuario no encontrado' });
+      throw new RpcException({
+        status: 404,
+        message: 'Usuario no encontrado',
+      });
     }
 
-    Object.assign(user, data);
+    Object.assign(user, updatedUser);
     /*
       Se usa el metodo Object.assign() de javascript,
       se toma el objeto user y se copia en él todas las propiedades del objeto data,

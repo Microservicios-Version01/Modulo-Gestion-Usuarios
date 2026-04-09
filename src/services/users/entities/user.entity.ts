@@ -45,8 +45,10 @@ export class Usuario {
   isActive: boolean;
 
   @Column()
-  tipo: 'Usuario' | 'Cliente' | 'Administrador';
+  tipo: string;
 
+  // Tuve que ingresar el cargo en usuario, ya que no me lo guardaba al hacer unas peticiones, y me salia null
+  // Lo necesito para los permisos.
   @Column({ nullable: true })
   cargo?: string;
 

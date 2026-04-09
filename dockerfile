@@ -15,6 +15,4 @@ RUN pnpm install
 # , solo copia el codigo que se a cambiado (si es que se ha cambiado algo)
 COPY . .
 
-RUN pnpm prisma generate
-
 EXPOSE 3000

@@ -12,6 +12,9 @@ export class Administrador extends Usuario {
   @Column({ nullable: true, length: 2 })
   edad?: string;
 
+  @Column({ nullable: true })
+  telefono?: number;
+
   // @Column({ nullable: true })
   // departamento: string;
 
