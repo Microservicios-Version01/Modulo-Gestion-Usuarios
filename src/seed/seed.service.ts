@@ -39,7 +39,7 @@ export class SeedService implements OnApplicationBootstrap {
 
       this.logger.log(`Admin inicial creado: ${adminEmail}`);
     } catch (error) {
-      this.logger.error(`Error al crear seed`);
+      this.logger.error(error);
     }
   }
 }
