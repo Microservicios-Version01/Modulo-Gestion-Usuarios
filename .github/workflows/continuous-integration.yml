@@ -2,7 +2,7 @@ name: Microservicios-Version01-Action-CI
 
 on:
   push:
-    branches: [main]
+    branches: [master]
 
 jobs:
   build-and-deploy:
