@@ -9,7 +9,7 @@ import { RegisterUserDto } from './register-user.dto';
 
 export class RegisterClientDto extends RegisterUserDto {
   @IsString()
-  @IsOptional()
+  @IsNotEmpty()
   @Length(3, 80)
   @Matches(
     /^[a-zA-ZáéíóúÁÉÍÓÚàèìòùÀÈÌÒÙñÑüÜ]+(?:\s[a-zA-ZáéíóúÁÉÍÓÚàèìòùÀÈÌÒÙñÑüÜ]+){1,6}$/,

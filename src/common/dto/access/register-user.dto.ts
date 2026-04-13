@@ -1,4 +1,5 @@
 import {
+  IsEmail,
   IsNotEmpty,
   IsOptional,
   IsString,
@@ -6,14 +7,25 @@ import {
 } from 'class-validator';
 
 export class RegisterUserDto {
+  @IsString()
   @IsNotEmpty()
   username: string;
 
+  @IsEmail()
   @IsNotEmpty()
   email: string;
 
-  @IsString()
   @IsNotEmpty()
-  @IsStrongPassword()
+  @IsStrongPassword(
+    {},
+    {
+      message:
+        'La contraseña debe tener al menos 8 caracteres, incluyendo mayúsculas, minúsculas, números y símbolos (!@#$%).',
+    },
+  )
   password: string;
+  // Min 8 caracteres
+  // Al menos 1 mayuscula
+  // Al menos 1 numero
+  // Al menos 1 simbolo
 }
