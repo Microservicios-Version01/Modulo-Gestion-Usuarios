@@ -24,8 +24,8 @@ export class RegisterUserDto {
     },
   )
   password: string;
-  // Min 8 caracteres
-  // Al menos 1 mayuscula
-  // Al menos 1 numero
-  // Al menos 1 simbolo
+  // Min 8 caracteres.
+  // Al menos 1 mayuscula.
+  // Al menos 1 numero.
+  // Al menos 1 simbolo.
 }
