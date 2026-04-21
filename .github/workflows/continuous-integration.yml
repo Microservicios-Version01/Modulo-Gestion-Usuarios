@@ -12,7 +12,7 @@ jobs:
     env:
       #* Se indica la imagen, y su archivo de despliegue de este repositorio
       IMAGE_NAME: zamus1357/rsy-users-service
-      DEPLOYMENT_FILE: kubernetes/projecto/templates/deployments/services/users-deployment.yml
+      DEPLOYMENT_FILE: kubernetes/projecto/templates/deployments/microservices/users-deployment.yml
 
     steps:
       #* El runner, clona el repo actual, para construir la imagen
@@ -37,18 +37,18 @@ jobs:
       #* Se clona el repositorio del Launcher, para actualizarlo
       - name: Update Launcher repo
         run: |
-          #? Se clona el repositorio(en un archivo temporal) usando un token de acceso, para luego actualizarlo haciendo un commit
+          #/ Se clona el repositorio(en un archivo temporal) usando un token de acceso, para luego actualizarlo haciendo un commit
           git clone https://x-access-token:${{ secrets.LAUNCHER_REPO_TOKEN }}@github.com/Microservicios-Version01/microservices-launcher.git /tmp/launcher
           cd /tmp/launcher
 
-          #? Dentro del archivo de despligue(el yaml de deployment), se cambia el tag de la imagen con el hash del nuevo commit
+          #/ Dentro del archivo de despligue(el yaml de deployment), se cambia el tag de la imagen con el hash del nuevo commit
           sed -i "s|image: $IMAGE_NAME.*|image: $IMAGE_NAME:${{ github.sha }}|" $DEPLOYMENT_FILE
 
-          #? Git, requiere una identidad para hacer commits, el nombre e email son convenciones, para indicar que el runner lo hizo
+          #/ Git, requiere una identidad para hacer commits, el nombre e email son convenciones, para indicar que el runner lo hizo
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
 
-          #? Dentro del repositorio clonado(launcher), se realiza el commit y el push del cambio
+          #/ Dentro del repositorio clonado(launcher), se realiza el commit y el push del cambio
           git add .
           git commit -m "ci: update $IMAGE_NAME to ${{ github.sha }}"
           git push

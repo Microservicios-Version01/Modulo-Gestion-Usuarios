@@ -1,7 +1,7 @@
 import 'dotenv/config';
 import * as joi from 'joi';
 
-//? dotenv.config({ path: 'apps/ms-usuarios/deploy/.env' });
+/// dotenv.config({ path: 'apps/ms-usuarios/deploy/.env' });
 
 interface EnvVars {
   PORT: number;
