@@ -14,10 +14,6 @@ import {
   IRegisterClient,
 } from 'src/common/interfaces/auth.interfaces';
 
-/* WARNING
-Puedes fijarte el payload al firmar el jwt, no me acuerdo bien como se guardo el cargo dentro del payload (me refiero al flujo), solo modifique los dto y las interfaces de Admin, para que pueda ingresar el cargo a la firma, (no se por que no lo hacia).
-*/
-// NOTE: Como crear migraciones en typeORM?
 @Injectable()
 export class UsuarioService {
   constructor(
@@ -60,31 +56,29 @@ export class UsuarioService {
     return await this.adminiRepository.save(adminEntity);
   }
 
-  //* FIND ALL:
+  //* FIND ALL USERS:
   async findAll(): Promise<Usuario[]> {
-    const usuarios = await this.usuarioRepository.find();
-    return usuarios;
+    return this.usuarioRepository.find();
+  }
+  //* FIND ALL CLIENTS:
+  async findAllClients(): Promise<Cliente[]> {
+    return this.clientRepository.find();
+  }
+  //* FIND ALL ADMINS:
+  async findAllAdmins(): Promise<Administrador[]> {
+    return this.adminiRepository.find();
   }
 
   // WARNING: Cuando realizes un findOne, JAMAS regresar el password
-  //* FIND by UUID:
+
+  //* FIND by UUID (usuario general, sin password - aplica a cualquier tipo):
   async findByUUID(id: string): Promise<Usuario | null> {
-    // CHECK: Revisa esto bien, aqui, supuestamente tienes que regresar cualquier tipo de usuario, no solo cliente
-    //? O mejor lo separas, creas un find solo para clientes, y otro para administradores
-    const cliente = await this.usuarioRepository.findOne({
+    // El password se excluye automaticamente por el select: false de la entidad
+    return this.usuarioRepository.findOne({
       where: { id },
-      select: {
-        id: true,
-        email: true,
-        username: true,
-        isActive: true,
-        tipo: true,
-        created_at: true,
-        updated_at: true,
-      },
     });
-    return cliente;
   }
+  //* FIND by UUID con password
   async findByUUIDWithPassword(id: string): Promise<Usuario | null> {
     const usuario = await this.usuarioRepository.findOne({
       where: { id },
@@ -98,6 +92,15 @@ export class UsuarioService {
       },
     });
     return usuario;
+  }
+
+  //* FIND CLIENT by UUID:
+  async findClientByUUID(id: string): Promise<Cliente | null> {
+    return this.clientRepository.findOne({ where: { id } });
+  }
+  //* FIND ADMIN by UUID:
+  async findAdminByUUID(id: string): Promise<Administrador | null> {
+    return this.adminiRepository.findOne({ where: { id } });
   }
 
   //* FIND by EMAIL:
@@ -116,7 +119,6 @@ export class UsuarioService {
     });
     return usuario;
   }
-
   //* FIND by USERNAME:
   async findByUsername(username: string): Promise<Usuario | null> {
     const usuario = await this.usuarioRepository.findOne({
@@ -146,7 +148,6 @@ export class UsuarioService {
     */
     return await this.usuarioRepository.save(user);
   }
-
   //* UPDATE PASSWORD (llamado desde auth.service tras validar contraseña anterior):
   async updatePassword(id: string, hashedPassword: string) {
     await this.usuarioRepository.update(id, { password: hashedPassword });
