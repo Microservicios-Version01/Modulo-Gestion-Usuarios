@@ -102,9 +102,10 @@ export class AuthService {
         token: await this.signJWT(rest),
       };
     } catch (error) {
+      if (error instanceof RpcException) throw error;
       throw new RpcException({
         status: 400,
-        message: error,
+        message: error instanceof Error ? error.message : String(error),
       });
     }
   }
@@ -145,9 +146,10 @@ export class AuthService {
         token: await this.signJWT(rest),
       };
     } catch (error) {
+      if (error instanceof RpcException) throw error;
       throw new RpcException({
         status: 400,
-        message: error,
+        message: error instanceof Error ? error.message : String(error),
       });
     }
   }
@@ -185,9 +187,10 @@ export class AuthService {
         token: await this.signJWT(rest),
       };
     } catch (error) {
+      if (error instanceof RpcException) throw error;
       throw new RpcException({
         status: 404,
-        message: 'Hubo un error al intentar loggear al Usuario',
+        message: error instanceof Error ? error.message : String(error),
       });
     }
   }
@@ -226,9 +229,10 @@ export class AuthService {
         message: 'Contraseña actualizada correctamente',
       };
     } catch (error) {
+      if (error instanceof RpcException) throw error;
       throw new RpcException({
         status: 500,
-        message: 'Error al cambiar la contraseña',
+        message: error instanceof Error ? error.message : String(error),
       });
     }
   }

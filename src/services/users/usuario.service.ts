@@ -13,6 +13,7 @@ import {
   IRegisterAdmin,
   IRegisterClient,
 } from 'src/common/interfaces/auth.interfaces';
+import { PaginationDto } from 'src/common/dto/pagination.dto';
 
 @Injectable()
 export class UsuarioService {
@@ -60,10 +61,28 @@ export class UsuarioService {
   async findAll(): Promise<Usuario[]> {
     return this.usuarioRepository.find();
   }
+
   //* FIND ALL CLIENTS:
-  async findAllClients(): Promise<Cliente[]> {
-    return this.clientRepository.find();
+  async findAllClients({ page, limit }: PaginationDto) {
+    /// Si estas en página 2 y limit=10: (2-1)*10 = 10 → Salta los primeros 10, empieza en el 11
+    const skip = (page - 1) * limit;
+
+    const [clients, total] = await this.clientRepository.findAndCount({
+      skip,
+      take: limit,
+    });
+
+    return {
+      data: clients,
+      meta: {
+        total, //cantidad todal de registros en bd
+        page, // numero de la pagina actual que el usuario esta solicitando
+        lastPage: Math.ceil(total / limit), // cuantas paginas completas caben entre el total de registros (redondeo hacia arriba)
+        limit, // cuantos registros quieres por pagina
+      },
+    };
   }
+
   //* FIND ALL ADMINS:
   async findAllAdmins(): Promise<Administrador[]> {
     return this.adminiRepository.find();

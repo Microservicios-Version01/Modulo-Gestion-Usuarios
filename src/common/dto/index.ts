@@ -4,3 +4,4 @@ export { RegisterClientDto } from './access/register-client.dto';
 export { RegisterUserDto } from './access/register-user.dto';
 export { UpdateUsuarioDto } from './updates/update-usuario.dto';
 export { ChangePasswordDto } from './updates/change-password.dto';
+export { PaginationDto } from './pagination.dto';

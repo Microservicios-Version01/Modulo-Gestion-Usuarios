@@ -1,7 +1,7 @@
 import { Controller } from '@nestjs/common';
 import { MessagePattern, Payload } from '@nestjs/microservices';
 import { UsuarioService } from './usuario.service';
-import { UpdateUsuarioDto } from '../../common/dto';
+import { UpdateUsuarioDto, PaginationDto } from '../../common/dto';
 
 @Controller()
 export class UsuarioController {
@@ -30,8 +30,8 @@ export class UsuarioController {
   }
   //* FIND ALL CLIENTS:
   @MessagePattern('usuario.getAllClients')
-  getAllClientes() {
-    return this.usuarioService.findAllClients();
+  getAllClientes(@Payload() paginationDto: PaginationDto) {
+    return this.usuarioService.findAllClients(paginationDto);
   }
   //* FIND ALL ADMINS:
   @MessagePattern('usuario.getAllAdmins')
