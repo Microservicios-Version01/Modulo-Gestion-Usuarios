@@ -20,12 +20,13 @@ export class SeedService implements OnApplicationBootstrap {
     try {
       const existingAdmin = await this.usuarioService.findByEmail(adminEmail); // Verificar si ya existe un admin
 
+      // Si YA existe, emite un log
       if (existingAdmin) {
         this.logger.log('Admin inicial ya existe, seed omitido');
         return;
       }
 
-      // Crear admin inicial
+      /// Crear admin inicial
       const adminData = {
         email: `${adminEmail}`,
         username: 'admin_inicial',

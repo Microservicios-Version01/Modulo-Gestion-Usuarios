@@ -39,5 +39,6 @@ USER node
 
 
 EXPOSE 3000
+EXPOSE 9090
 # por alguna razon, en el de ms de usuarios, su outdir es puramente dist>, y no dist>src 
 CMD [ "sh", "-c", "node dist/main.js" ]

@@ -1,7 +1,7 @@
 import { Controller } from '@nestjs/common';
 import { MessagePattern, Payload } from '@nestjs/microservices';
 import { UsuarioService } from './usuario.service';
-import { UpdateUsuarioDto, PaginationDto } from '../../common/dto';
+import { UpdateUsuarioDto } from '../../common/dto';
 
 @Controller()
 export class UsuarioController {
@@ -23,31 +23,36 @@ export class UsuarioController {
     return this.usuarioService.findAdminByUUID(id);
   }
 
-  //* FIND ALL USERS:
+  //? FIND ALL USERS:
   @MessagePattern('usuario.getAll')
   getAllUsuarios() {
     return this.usuarioService.findAll();
   }
-  //* FIND ALL CLIENTS:
+  //? FIND ALL CLIENTS:
   @MessagePattern('usuario.getAllClients')
-  getAllClientes(@Payload() paginationDto: PaginationDto) {
-    return this.usuarioService.findAllClients(paginationDto);
+  getAllClientes() {
+    return this.usuarioService.findAllClients();
   }
-  //* FIND ALL ADMINS:
+  //? FIND ALL ADMINS:
   @MessagePattern('usuario.getAllAdmins')
   getAllAdmins() {
     return this.usuarioService.findAllAdmins();
   }
 
-  //* UPDATE:
+  /// UPDATE USER
   @MessagePattern('usuario.update')
   updateUsuario(
     @Payload() payload: { id: string; usuarioDto: UpdateUsuarioDto },
   ) {
     return this.usuarioService.update(payload.id, payload.usuarioDto);
   }
+  //* UPDATE USER IMAGE
+  @MessagePattern('usuario.updateImage')
+  updateUserImage(@Payload() data: { id: string; imageUrl: string }) {
+    return this.usuarioService.updateUserImage(data.id, data.imageUrl);
+  }
 
-  //* SOFT DELETE by UUID:
+  //! SOFT DELETE USER by UUID:
   @MessagePattern('usuario.delete')
   deleteUsuario(@Payload() id: string) {
     return this.usuarioService.delete(id);
