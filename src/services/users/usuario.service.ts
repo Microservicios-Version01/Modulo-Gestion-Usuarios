@@ -7,12 +7,14 @@ import { Repository } from 'typeorm';
 import { Usuario } from './entities/user.entity';
 import { Cliente } from './entities/client.entity';
 import { Administrador } from './entities/admin.entity';
+import { Direccion } from './entities/direccion.entity';
 
 import {
   IUpdateUser,
   IRegisterAdmin,
   IRegisterClient,
 } from 'src/common/interfaces/auth.interfaces';
+import { UpdateAddressDto } from '../../common/dto';
 
 // WARNING : TypeORM migrations
 /*
@@ -36,6 +38,9 @@ export class UsuarioService {
 
     @InjectRepository(Administrador)
     private readonly adminiRepository: Repository<Administrador>,
+
+    @InjectRepository(Direccion)
+    private readonly direccionRepository: Repository<Direccion>,
   ) {}
 
   //* CREATE CLIENT
@@ -180,6 +185,27 @@ export class UsuarioService {
       data: { ...user, imageUrl },
       status: HttpStatus.OK,
     };
+  }
+
+  //* UPDATE USER ADDRESS (upsert)
+  async updateAddress(id: string, dto: UpdateAddressDto) {
+    const user = await this.findByUUID(id);
+
+    if (!user) {
+      throw new RpcException({
+        status: HttpStatus.NOT_FOUND,
+        message: 'Usuario no encontrado',
+      });
+    }
+
+    if (user.direccion) {
+      await this.direccionRepository.update(user.direccion.id, dto);
+    } else {
+      const nueva = this.direccionRepository.create({ ...dto, usuario: user });
+      await this.direccionRepository.save(nueva);
+    }
+
+    return await this.findByUUID(id);
   }
 
   //* SOFT DELETE USER

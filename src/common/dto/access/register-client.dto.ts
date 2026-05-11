@@ -8,6 +8,7 @@ import {
 import { RegisterUserDto } from './register-user.dto';
 
 export class RegisterClientDto extends RegisterUserDto {
+  @IsOptional()
   @IsString()
   @IsNotEmpty()
   @Length(3, 80)
@@ -20,10 +21,6 @@ export class RegisterClientDto extends RegisterUserDto {
     },
   )
   fullName?: string;
-
-  @IsString()
-  @IsOptional()
-  foto?: string;
 
   @IsString()
   @IsOptional()

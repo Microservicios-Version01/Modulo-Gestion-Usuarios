@@ -36,10 +36,6 @@ export class UpdateUsuarioDto {
 
   @IsString()
   @IsOptional()
-  foto?: string;
-
-  @IsString()
-  @IsOptional()
   @Length(1, 3)
   edad?: string;
 

@@ -166,7 +166,7 @@ export class AuthService {
       // Si NO existe, da error
       if (!user) {
         throw new RpcException({
-          status: 404,
+          status: 401,
           message: 'Credenciales invalidas',
         });
       }
@@ -175,8 +175,8 @@ export class AuthService {
       const isPasswordValid = bcrypt.compareSync(password, user.password);
       if (!isPasswordValid) {
         throw new RpcException({
-          status: 404,
-          message: 'Contraseña no valida',
+          status: 401,
+          message: 'Credenciales invalidas',
         });
       }
 
@@ -190,7 +190,7 @@ export class AuthService {
     } catch (error) {
       if (error instanceof RpcException) throw error;
       throw new RpcException({
-        status: 404,
+        status: 500,
         message: error instanceof Error ? error.message : String(error),
       });
     }

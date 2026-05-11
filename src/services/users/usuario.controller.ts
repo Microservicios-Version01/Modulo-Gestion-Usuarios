@@ -1,7 +1,7 @@
 import { Controller } from '@nestjs/common';
 import { MessagePattern, Payload } from '@nestjs/microservices';
 import { UsuarioService } from './usuario.service';
-import { UpdateUsuarioDto } from '../../common/dto';
+import { UpdateUsuarioDto, UpdateAddressDto } from '../../common/dto';
 
 @Controller()
 export class UsuarioController {
@@ -46,10 +46,17 @@ export class UsuarioController {
   ) {
     return this.usuarioService.update(payload.id, payload.usuarioDto);
   }
-  //* UPDATE USER IMAGE
+  /// UPDATE USER IMAGE
   @MessagePattern('usuario.updateImage')
   updateUserImage(@Payload() data: { id: string; imageUrl: string }) {
     return this.usuarioService.updateUserImage(data.id, data.imageUrl);
+  }
+  /// UPDATE USER ADDRESS
+  @MessagePattern('usuario.updateAddress')
+  updateAddress(
+    @Payload() payload: { id: string; addressDto: UpdateAddressDto },
+  ) {
+    return this.usuarioService.updateAddress(payload.id, payload.addressDto);
   }
 
   //! SOFT DELETE USER by UUID:

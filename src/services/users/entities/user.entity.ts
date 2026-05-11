@@ -4,10 +4,12 @@ import {
   Column,
   CreateDateColumn,
   Entity,
+  OneToOne,
   PrimaryGeneratedColumn,
   TableInheritance,
   UpdateDateColumn,
 } from 'typeorm';
+import { Direccion } from './direccion.entity';
 
 @TableInheritance({
   column: {
@@ -51,8 +53,14 @@ export class Usuario {
   @Column({ nullable: true })
   cargo?: string;
 
-  @Column({ nullable: true })
+  @Column('text', { nullable: true })
   imageUrl: string | null;
+
+  @OneToOne(() => Direccion, (direccion) => direccion.usuario, {
+    nullable: true,
+    eager: true,
+  })
+  direccion: Direccion | null;
 
   @BeforeInsert()
   checkFieldsBeforeInsert() {
