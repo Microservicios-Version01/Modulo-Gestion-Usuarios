@@ -1,0 +1,5 @@
+allowBuilds:
+  bcrypt: true
+  "@nestjs/core": true
+  "@scarf/scarf": true
+  unrs-resolver: true
