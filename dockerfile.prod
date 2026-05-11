@@ -12,7 +12,6 @@ ENV DATABASE_URL=${DATABASE_URL}
 
 COPY package*.json ./
 COPY pnpm-lock.yaml ./
-COPY .pnpmrc ./
 
 RUN pnpm install
 
