@@ -1,6 +1,7 @@
 /* eslint-disable @typescript-eslint/no-unsafe-member-access */
 import { Module } from '@nestjs/common';
 import { ConfigModule, ConfigService } from '@nestjs/config';
+import { PrometheusModule } from '@willsoto/nestjs-prometheus';
 import { TypeOrmModule } from '@nestjs/typeorm';
 
 import { UsuarioModule } from './services/users/usuario.module';
@@ -10,6 +11,10 @@ import { SeedModule } from './seed/seed.module';
 
 @Module({
   imports: [
+    PrometheusModule.register({
+      path: '/metrics',
+      defaultLabels: { app: 'users-ms' },
+    }),
     AuthModule,
     ConfigModule.forRoot(),
     TypeOrmModule.forRoot({
@@ -20,7 +25,7 @@ import { SeedModule } from './seed/seed.module';
       username: process.env.DB_USERNAME,
       password: process.env.DB_PASSWORD,
       autoLoadEntities: true,
-      synchronize: true,
+      synchronize: false,
     }),
     UsuarioModule,
     SeedModule,

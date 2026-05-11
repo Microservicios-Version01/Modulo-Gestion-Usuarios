@@ -15,7 +15,7 @@ async function bootstrap() {
     app.connectMicroservice<MicroserviceOptions>({
       transport: Transport.NATS,
       options: {
-        server: envs.natsServers,
+        servers: envs.natsServers,
       },
     });
 
@@ -33,15 +33,14 @@ async function bootstrap() {
   } else {
     logger.log(`Nats server running on ${envs.natsServers}`);
 
-    const app = await NestFactory.createMicroservice<MicroserviceOptions>(
-      AppModule,
-      {
-        transport: Transport.NATS,
-        options: {
-          servers: envs.natsServers,
-        },
+    const app = await NestFactory.create(AppModule);
+
+    app.connectMicroservice<MicroserviceOptions>({
+      transport: Transport.NATS,
+      options: {
+        servers: envs.natsServers,
       },
-    );
+    });
 
     app.useGlobalPipes(
       new ValidationPipe({
@@ -50,9 +49,10 @@ async function bootstrap() {
       }),
     );
 
-    await app.listen();
+    await app.startAllMicroservices();
+    await app.listen(9090);
 
-    logger.log(`Microservice running on port ${envs.port}`);
+    logger.log(`NATS microservice running | Metrics available on port 9090`);
   }
 }
 bootstrap();

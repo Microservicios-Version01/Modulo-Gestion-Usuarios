@@ -4,10 +4,12 @@ import {
   Column,
   CreateDateColumn,
   Entity,
+  OneToOne,
   PrimaryGeneratedColumn,
   TableInheritance,
   UpdateDateColumn,
 } from 'typeorm';
+import { Direccion } from './direccion.entity';
 
 @TableInheritance({
   column: {
@@ -15,9 +17,8 @@ import {
     type: 'varchar',
   },
   pattern: 'STI',
-  /*
-    Por ahora typeORM no permite la herencia por tablas separadas, tambien puedes optar por usar relaciones de tabla 1 a 1 de cliente/admin a usuario
-  */
+
+  // NOTE: Por ahora, typeORM no permite la herencia en tablas separadas
 })
 @Entity('usuario')
 export class Usuario {
@@ -47,10 +48,19 @@ export class Usuario {
   @Column()
   tipo: string;
 
-  // Tuve que ingresar el cargo en usuario, ya que no me lo guardaba al hacer unas peticiones, y me salia null
-  // Lo necesito para los permisos.
+  // BUG: Tuve que ingresar el cargo en usuario, ya que no me lo guardaba al crear un administrador, me salia null
+  //! Lo necesito para los permisos.
   @Column({ nullable: true })
   cargo?: string;
+
+  @Column('text', { nullable: true })
+  imageUrl: string | null;
+
+  @OneToOne(() => Direccion, (direccion) => direccion.usuario, {
+    nullable: true,
+    eager: true,
+  })
+  direccion: Direccion | null;
 
   @BeforeInsert()
   checkFieldsBeforeInsert() {

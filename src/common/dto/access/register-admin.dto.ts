@@ -23,10 +23,6 @@ export class RegisterAdminDto extends RegisterUserDto {
 
   @IsString()
   @IsOptional()
-  foto?: string;
-
-  @IsString()
-  @IsOptional()
   @Length(1, 3)
   edad?: string;
 

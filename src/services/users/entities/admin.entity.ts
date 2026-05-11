@@ -6,9 +6,6 @@ export class Administrador extends Usuario {
   @Column({ nullable: false, length: 80 })
   fullName: string;
 
-  @Column({ nullable: true })
-  foto?: string;
-
   @Column({ nullable: true, length: 2 })
   edad?: string;
 

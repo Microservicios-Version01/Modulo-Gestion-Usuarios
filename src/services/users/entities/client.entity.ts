@@ -1,14 +1,10 @@
 import { ChildEntity, Column } from 'typeorm';
 import { Usuario } from './user.entity';
-import { IsOptional } from 'class-validator';
 
 @ChildEntity('Cliente')
 export class Cliente extends Usuario {
   @Column({ nullable: true, length: 80 })
   fullName: string;
-
-  @Column({ nullable: true })
-  foto?: string;
 
   @Column({ nullable: true, length: 2 })
   edad?: string;

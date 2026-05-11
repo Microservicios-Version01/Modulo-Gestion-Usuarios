@@ -1,7 +1,6 @@
 import {
   IsBoolean,
   IsEmail,
-  IsIn,
   IsOptional,
   IsString,
   Length,
@@ -34,10 +33,6 @@ export class UpdateUsuarioDto {
     },
   )
   fullName?: string;
-
-  @IsString()
-  @IsOptional()
-  foto?: string;
 
   @IsString()
   @IsOptional()

@@ -10,7 +10,6 @@ export interface IRegisterAdmin {
   password: string;
   cargo?: string;
   fullName: string;
-  foto?: string;
   edad?: string;
   tipo?: string;
 }
@@ -20,7 +19,6 @@ export interface IRegisterClient {
   username: string;
   password: string;
   fullName?: string;
-  foto?: string;
   edad?: string;
   google_id?: string;
   tipo?: string;
