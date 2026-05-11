@@ -13,7 +13,7 @@ ENV DATABASE_URL=${DATABASE_URL}
 COPY package*.json ./
 COPY pnpm-lock.yaml ./
 
-RUN pnpm install --allow-scripts
+RUN pnpm install
 
 COPY . .
 
