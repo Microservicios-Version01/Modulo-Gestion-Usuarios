@@ -229,4 +229,33 @@ export class UsuarioService {
       status: HttpStatus.OK,
     };
   }
+
+  //* SOFT DELETE CLIENT (self-deletion)
+  /// Solo permite que un cliente elimine su propia cuenta
+  async deleteClient(id: string) {
+    const user = await this.findByUUID(id);
+
+    if (!user) {
+      throw new RpcException({ status: 404, message: 'Usuario no encontrado' });
+    }
+
+    if (user.tipo !== 'Cliente') {
+      throw new RpcException({
+        status: 403,
+        message: 'Solo los clientes pueden eliminar su cuenta por este método',
+      });
+    }
+
+    await this.usuarioRepository.update(id, {
+      isActive: false,
+    });
+
+    const deletedUser = await this.findByUUID(id);
+
+    return {
+      message: `Tu cuenta ha sido eliminada exitosamente`,
+      data: deletedUser,
+      status: HttpStatus.OK,
+    };
+  }
 }
