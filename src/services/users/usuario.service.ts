@@ -230,7 +230,7 @@ export class UsuarioService {
     };
   }
 
-  //* SOFT DELETE CLIENT (self-deletion)
+  //* SOFT DELETE CLIENT (self deletion)
   /// Solo permite que un cliente elimine su propia cuenta
   async deleteClient(id: string) {
     const user = await this.findByUUID(id);

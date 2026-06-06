@@ -65,7 +65,7 @@ export class UsuarioController {
     return this.usuarioService.delete(id);
   }
 
-  //! SOFT DELETE CLIENT (self-deletion):
+  //! SOFT DELETE CLIENT (self deletion):
   @MessagePattern('usuario.deleteClient')
   deleteClient(@Payload() id: string) {
     return this.usuarioService.deleteClient(id);
