@@ -19,7 +19,7 @@ export interface IRegisterClient {
   username: string;
   password: string;
   fullName?: string;
-  edad?: string;
+  edad?: number;
   google_id?: string;
   tipo?: string;
 }
