@@ -10,7 +10,7 @@ export interface IRegisterAdmin {
   password: string;
   cargo?: string;
   fullName: string;
-  edad?: string;
+  edad?: number;
   tipo?: string;
 }
 
@@ -19,7 +19,7 @@ export interface IRegisterClient {
   username: string;
   password: string;
   fullName?: string;
-  edad?: string;
+  edad?: number;
   google_id?: string;
   tipo?: string;
 }
@@ -35,6 +35,7 @@ export interface IUpdateUser {
   email?: string;
   isActive?: boolean;
   tipo?: 'cliente' | 'administrador';
+  telefono?: number;
 }
 
 export interface IChangePassword {

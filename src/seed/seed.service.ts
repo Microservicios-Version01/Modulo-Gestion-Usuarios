@@ -33,7 +33,7 @@ export class SeedService implements OnApplicationBootstrap {
         password: bcrypt.hashSync(adminPassword, 10),
         fullName: 'Administrador Principal',
         cargo: 'Moderador',
-        edad: '30',
+        edad: 30,
       };
 
       await this.usuarioService.createAdmin(adminData);
