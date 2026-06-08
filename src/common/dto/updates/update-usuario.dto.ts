@@ -1,10 +1,13 @@
 import {
   IsBoolean,
   IsEmail,
+  IsInt,
   IsOptional,
   IsString,
   Length,
   Matches,
+  Max,
+  Min,
 } from 'class-validator';
 
 export class UpdateUsuarioDto {
@@ -34,12 +37,17 @@ export class UpdateUsuarioDto {
   )
   fullName?: string;
 
-  @IsString()
+  @IsInt()
   @IsOptional()
-  @Length(1, 3)
-  edad?: string;
+  @Min(1)
+  @Max(120)
+  edad?: number;
 
   @IsString()
   @IsOptional()
   cargo?: string;
+
+  @IsInt()
+  @IsOptional()
+  telefono?: number;
 }

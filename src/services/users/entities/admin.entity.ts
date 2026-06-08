@@ -6,9 +6,10 @@ export class Administrador extends Usuario {
   @Column({ nullable: false, length: 80 })
   fullName: string;
 
-  @Column({ nullable: true, length: 2 })
-  edad?: string;
+  @Column({ nullable: true, type: 'int' })
+  edad?: number;
 
+  // NOTE: Esto cambiarlo a texto (para que se puede agregar el (+34), o si no, ideate otra forma de guardar el formato completo del numero)
   @Column({ nullable: true })
   telefono?: number;
 

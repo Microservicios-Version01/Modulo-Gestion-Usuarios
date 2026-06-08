@@ -1,9 +1,12 @@
 import {
   IsString,
   IsNotEmpty,
-  Matches,
-  Length,
+  IsInt,
   IsOptional,
+  Length,
+  Matches,
+  Max,
+  Min,
 } from 'class-validator';
 import { RegisterUserDto } from './register-user.dto';
 
@@ -22,10 +25,11 @@ export class RegisterClientDto extends RegisterUserDto {
   )
   fullName?: string;
 
-  @IsString()
+  @IsInt()
   @IsOptional()
-  @Length(1, 3)
-  edad?: string;
+  @Min(1)
+  @Max(120)
+  edad?: number;
 
   @IsString()
   @IsOptional()
