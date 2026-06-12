@@ -16,6 +16,7 @@ async function bootstrap() {
       transport: Transport.NATS,
       options: {
         servers: envs.natsServers,
+        queue: 'users-service',
       },
     });
 
@@ -39,6 +40,7 @@ async function bootstrap() {
       transport: Transport.NATS,
       options: {
         servers: envs.natsServers,
+        queue: 'users-service',
       },
     });
 
