@@ -31,10 +31,11 @@ export class RegisterClientDto extends RegisterUserDto {
   @Max(120)
   edad?: number;
 
-  @IsString()
+  @IsInt()
   @IsOptional()
-  @Length(10, 15)
-  telefono?: string;
+  @Min(100000000)
+  @Max(999999999999999)
+  telefono?: number;
 
   // @IsString()
   // @IsOptional()
