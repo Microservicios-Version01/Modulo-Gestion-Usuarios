@@ -53,16 +53,30 @@ export class AuthService {
        * entonces no va a hacer match y el payload no se va a poder obtener y se lanza la excepcion
        */
       /// Verificamos que el token sea legitimo para crear otro token (proceso de revalidacion)
-      const { sub, iat, exp, ...user } = this.jwtService.verify(token, {
+      const { sub, iat, exp, ...payload } = this.jwtService.verify(token, {
         secret: envs.jwtSecret,
       });
 
+      /// Consultamos el estado actual del usuario en la BD para detectar cuentas desactivadas
+      const user = await this.usuarioService.findByUUID(payload.id);
+
+      if (!user) {
+        throw new RpcException({
+          status: 401,
+          message: 'Usuario no encontrado',
+        });
+      }
+
+      if (!user.isActive) {
+        throw new RpcException({ status: 401, message: 'Cuenta desactivada' });
+      }
       return {
-        user: user,
-        /// Retornamos un token nuevo
-        token: await this.signJWT(user),
+        user: payload,
+        /// Retornamos un token nuevo con datos frescos de la BD
+        token: await this.signJWT(payload),
       };
     } catch (error) {
+      if (error instanceof RpcException) throw error;
       throw new RpcException({
         status: 401,
         message: 'Invalid token',
@@ -165,6 +179,13 @@ export class AuthService {
 
       // Si NO existe, da error
       if (!user) {
+        throw new RpcException({
+          status: 401,
+          message: 'Credenciales invalidas',
+        });
+      }
+
+      if (!user.isActive) {
         throw new RpcException({
           status: 401,
           message: 'Credenciales invalidas',
